@@ -22,7 +22,7 @@
             <nav>
               <ul>
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Tech Specs</a></li>
+                <li><a href="techspecs.html">Tech Specs</a></li>
                 <li><a href="#">Compare</a></li>
               </ul>
             </nav>
@@ -46,6 +46,23 @@
           <div class="slide-content-text-subtitle slide-text">
             Studio-grade acoustics that dissolve distractions and awaken
             clarity.
+          </div>
+        </div>
+        <div class="slide-sound">
+          <div class="product-image">
+            <img src="assets/images/headphones1.png" />
+            <img src="assets/images/headphones2.png" />
+            <img src="assets/images/headphones3.png" />
+          </div>
+          <div class="product-selector">
+            <div class="product-selector-circle">
+              <div class="circle-item"></div>
+              <div class="circle-item"></div>
+              <div class="circle-item"></div>
+              <div class="circle-item"></div>
+              <div class="circle-item"></div>
+            </div>
+            <div class="product-selector-text">Choose a color that fits your flow.</div>
           </div>
         </div>
       </section>
@@ -184,5 +201,62 @@
             </div>
         </div>
     </footer>
+    <script>
+      // ...existing code...
+const productImages = document.querySelectorAll('.product-image img');
+const circles = document.querySelectorAll('.circle-item');
+const imageSrcs = [
+  "assets/images/headphones1.png",
+  "assets/images/headphones2.png",
+  "assets/images/headphones3.png",
+  "assets/images/headphones4.png",
+  "assets/images/headphones5.png"
+];
+
+let currentIndex = 0;
+
+function showImage(index, direction = null) {
+  const left = (index + imageSrcs.length - 1) % imageSrcs.length;
+  const center = index;
+  const right = (index + 1) % imageSrcs.length;
+
+  // เปลี่ยน src และคลาส
+  productImages[0].src = imageSrcs[left];
+  productImages[1].src = imageSrcs[center];
+  productImages[2].src = imageSrcs[right];
+
+  productImages[0].className = 'side';
+  productImages[1].className = 'active';
+  productImages[2].className = 'side';
+
+  // border วงกลม
+  circles.forEach((c, i) => {
+    c.style.border = i === index ? '10px solid #52483E' : '10px solid #ccc';
+  });
+
+  // animation
+  if (direction) {
+    productImages.forEach(img => {
+      img.classList.add(direction);
+    });
+    setTimeout(() => {
+      productImages.forEach(img => {
+        img.classList.remove(direction);
+      });
+    }, 500);
+  }
+  currentIndex = index;
+}
+
+circles.forEach((circle, idx) => {
+  circle.addEventListener('click', () => {
+    const direction = idx > currentIndex ? 'slide-right' : 'slide-left';
+    showImage(idx, direction);
+  });
+});
+
+showImage(0);
+// ...existing code...
+    </script>
   </body>
 </html>
