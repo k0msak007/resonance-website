@@ -10,6 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
+    <script src="script/index.js"></script>
     <title>Resonance</title>
   </head>
   <body>
@@ -23,7 +24,7 @@
               <ul>
                 <li><a href="#">Home</a></li>
                 <li><a href="techspecs.html">Tech Specs</a></li>
-                <li><a href="#">Compare</a></li>
+                <li><a href="compare.html">Compare</a></li>
               </ul>
             </nav>
         </div>
@@ -51,23 +52,44 @@
         <div class="slide-sound">
           <div class="product-image">
             <img src="assets/images/headphones1.png" />
-            <img src="assets/images/headphones2.png" />
+            <img src="assets/images/headphones2.png" class="active" />
             <img src="assets/images/headphones3.png" />
           </div>
           <div class="product-selector">
             <div class="product-selector-circle">
-              <div class="circle-item"></div>
-              <div class="circle-item"></div>
-              <div class="circle-item"></div>
-              <div class="circle-item"></div>
-              <div class="circle-item"></div>
+              <div class="circle-item circle-one"></div>
+              <div class="circle-item circle-two"></div>
+              <div class="circle-item circle-three"></div>
             </div>
             <div class="product-selector-text">Choose a color that fits your flow.</div>
           </div>
         </div>
       </section>
-      <section class="slide-content-two"></section>
-      <section class="slide-content-three"></section>
+      <section class="slide-content-three">
+        <div class="slide-content-card">
+          <p class="slide-text">Deep lows. Lush mids. Airy highs. All perfectly in balance.</p>
+          <img src="assets/images/headphone-model.png" alt="headphone-model-image">
+        </div>
+        <div class="slide-content-card">
+          <p class="slide-text">Deep lows. Lush mids. Airy highs. All perfectly in balance.</p>
+          <img src="assets/images/headphone-model.png" alt="headphone-model-image">
+        </div>
+      </section>
+      <section class="slide-content-container slide-content-two">
+        <div class="slide-content-text-group">
+          <div class="slide-content-text-title slide-text">
+            Every Detail matters
+          </div>
+          <div class="slide-content-text-subtitle slide-text">
+            From the stitch to the signal, precision lives here.
+          </div>
+        </div>
+        <div class="slide-content-image">
+          <img src="assets/images/headphonedetail1.png" alt="headphonedetail1-image">
+          <img src="assets/images/headphonedetail2.png" alt="headphonedetail2-image">
+          <img src="assets/images/headphonedetail3.png" alt="headphonedetail3-image">
+        </div>
+      </section>
       <section class="slide-content-four">
           <div class="four-text-group">
               <div class="slide-content-text-group">
@@ -201,62 +223,5 @@
             </div>
         </div>
     </footer>
-    <script>
-      // ...existing code...
-const productImages = document.querySelectorAll('.product-image img');
-const circles = document.querySelectorAll('.circle-item');
-const imageSrcs = [
-  "assets/images/headphones1.png",
-  "assets/images/headphones2.png",
-  "assets/images/headphones3.png",
-  "assets/images/headphones4.png",
-  "assets/images/headphones5.png"
-];
-
-let currentIndex = 0;
-
-function showImage(index, direction = null) {
-  const left = (index + imageSrcs.length - 1) % imageSrcs.length;
-  const center = index;
-  const right = (index + 1) % imageSrcs.length;
-
-  // เปลี่ยน src และคลาส
-  productImages[0].src = imageSrcs[left];
-  productImages[1].src = imageSrcs[center];
-  productImages[2].src = imageSrcs[right];
-
-  productImages[0].className = 'side';
-  productImages[1].className = 'active';
-  productImages[2].className = 'side';
-
-  // border วงกลม
-  circles.forEach((c, i) => {
-    c.style.border = i === index ? '10px solid #52483E' : '10px solid #ccc';
-  });
-
-  // animation
-  if (direction) {
-    productImages.forEach(img => {
-      img.classList.add(direction);
-    });
-    setTimeout(() => {
-      productImages.forEach(img => {
-        img.classList.remove(direction);
-      });
-    }, 500);
-  }
-  currentIndex = index;
-}
-
-circles.forEach((circle, idx) => {
-  circle.addEventListener('click', () => {
-    const direction = idx > currentIndex ? 'slide-right' : 'slide-left';
-    showImage(idx, direction);
-  });
-});
-
-showImage(0);
-// ...existing code...
-    </script>
   </body>
 </html>

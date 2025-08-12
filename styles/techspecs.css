@@ -24,11 +24,11 @@ header {
   display: flex;
   flex-flow: column;
   align-items: center;
-  background: linear-gradient(
+  /* background: linear-gradient(
     180deg,
     rgba(210, 205, 198, 1) 0%,
     rgba(245, 245, 245, 1) 100%
-  );
+  ); */
 }
 
 .nav-container {
@@ -99,23 +99,76 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40px 20px;
 }
 
 main .layout{
     display: flex;
-    align-items: center;
+    width: 100%;
     gap: 42px;
+    padding: 80px 120px;
+    border-bottom: 1px solid #D8D8D8;
 }
 
 main .layout .layout-left {
   width: 30%;
 }
 
+main .layout .layout-left .title{
+    font-weight: 600;
+    font-size: 32px;
+    color: #52483E;
+    width: 290px;
+    word-break: break-word;
+}
+
 main .layout .layout-right {
   width: 70%;
 }
 
+main .layout .layout-right .product{
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+}
+
+main .layout .layout-right .product .product-selector{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+main .layout .layout-right .product{
+  width: 45%;
+}
+
+main .layout .layout-right .product .product-selector .product-selector-circle{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+
+main .layout .layout-right .product .product-selector .circle-one{
+  background-color: #D8B74B;
+}
+
+main .layout .layout-right .product .product-selector .circle-two{
+  background-color: #94915B;
+}
+
+main .layout .layout-right .product .product-selector .circle-three{
+  background-color: #883D39;
+}
+
+main .layout .layout-right .subtitle{
+  font-weight: 400;
+  font-size: 18px;
+  color: #8B8782;
+  line-height: 50px;
+}
+
+main .layout .layout-right .subtitle-bold{
+    font-weight: bold;
+}
 .btn-group {
   display: flex;
   justify-content: center;
